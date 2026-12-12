@@ -10,7 +10,7 @@ import 'getx/single.dart';
 
 class EditorBindings({
   required final TagManager manager,
-}) implements GetDependencies {
+}) implements Dependencies {
   final tag = 'Editor'.unique();
 
   final search = TagSearchController();

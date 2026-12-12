@@ -57,8 +57,6 @@ abstract interface class Dependencies {
   abstract final List<Dependency> entries;
 }
 
-abstract class GetDependencies extends Dependencies;
-
 
 class const DependencyScope<T extends Dependency>({
   super.key,
