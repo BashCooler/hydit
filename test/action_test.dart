@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:hydit/utils/get.dart';
+import 'package:hydit/utils/utils.dart';
 
 
 void main() => test('Test actions', () {
