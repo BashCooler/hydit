@@ -1,5 +1,3 @@
-import 'package:get/get.dart';
-
 import 'package:hydit/utils/utils.dart';
 import 'package:hydit/reactive/file.dart';
 import 'package:hydit/features/viewer/getx/page.dart';
@@ -12,7 +10,7 @@ import 'getx/single.dart';
 
 class EditorBindings({
   required final TagManager manager,
-}) extends Bindings implements GetDependencies {
+}) implements GetDependencies {
   final tag = 'Editor'.unique();
 
   final search = TagSearchController();
@@ -30,12 +28,6 @@ class EditorBindings({
   }) {
     final manager = BatchTagManager(files: files);
     return EditorBindings(manager: manager);
-  }
-
-  @override
-  void dependencies() {
-    Get.put(search, tag: tag);
-    Get.put(manager, tag: tag);
   }
 
   @override

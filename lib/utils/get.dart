@@ -45,8 +45,8 @@ class Put<T>(final T dependency, {
   @override
   void put() => Get.put<T>(dependency, tag: tag);
 
-  @override
   /// Get manages delete automatically.
+  @override
   void delete() {
     // Get.delete<T>(tag: tag);
   }

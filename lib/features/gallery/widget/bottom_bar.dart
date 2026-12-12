@@ -146,7 +146,6 @@ class EditButton extends StatelessWidget {
 
     to(
       () => Editor(bindings: bindings),
-      binding: bindings,
       onClose: selection.clear,
     );
   }
@@ -179,7 +178,6 @@ class EditButton extends StatelessWidget {
 
     to(
       () => Editor(bindings: bindings),
-      binding: bindings,
       onClose: selection.clear,
     );
   }
