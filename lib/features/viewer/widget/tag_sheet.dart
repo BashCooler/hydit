@@ -46,8 +46,10 @@ class TagSheet extends HookWidget {
     );
 
     to(
-      () => Editor(bindings: bindings),
-      binding: bindings,
+      () => DependencyScope(
+        dependencies: bindings,
+        child: Editor(bindings: bindings),
+      ),
       onOpen: video.player.pause,
       onClose: video.reload,
     );

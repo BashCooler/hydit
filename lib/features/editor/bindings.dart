@@ -12,7 +12,7 @@ import 'getx/single.dart';
 
 class EditorBindings({
   required final TagManager manager,
-}) extends Bindings {
+}) extends Bindings implements GetDependencies {
   final tag = 'Editor'.unique();
 
   final search = TagSearchController();
@@ -37,4 +37,10 @@ class EditorBindings({
     Get.put(search, tag: tag);
     Get.put(manager, tag: tag);
   }
+
+  @override
+  List<dynamic> get entries => [
+    Put(search, tag: tag),
+    Put(manager, tag: tag),
+  ];
 }

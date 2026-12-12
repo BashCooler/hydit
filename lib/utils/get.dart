@@ -29,3 +29,64 @@ Future<T?>? to<T>(dynamic page, {
     onClose?.call();
   }
 }
+
+
+abstract interface class Dependency {
+  void put();
+
+  void delete();
+}
+
+
+class Put<T>(final T dependency, {
+  final String? tag,
+}) implements Dependency {
+  //
+  @override
+  void put() => Get.put<T>(dependency, tag: tag);
+
+  @override
+  /// Get manages delete automatically.
+  void delete() {
+    // Get.delete<T>(tag: tag);
+  }
+}
+
+
+abstract interface class Dependencies {
+  abstract final List entries;
+}
+
+abstract class GetDependencies extends Dependencies;
+
+
+class const DependencyScope<T extends Dependency>({
+  super.key,
+  required final Dependencies dependencies,
+  required final Widget child,
+}) extends StatefulWidget {
+  @override
+  State<DependencyScope> createState() => _DependencyScopeState();
+}
+
+class _DependencyScopeState extends State<DependencyScope> {
+  @override
+  void initState() {
+    super.initState();
+    for (final dependency in widget.dependencies.entries) {
+      dependency.put();
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final dependency in widget.dependencies.entries) {
+      dependency.delete();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
