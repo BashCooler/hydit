@@ -54,7 +54,7 @@ class Put<T>(final T dependency, {
 
 
 abstract interface class Dependencies {
-  abstract final List entries;
+  abstract final List<Dependency> entries;
 }
 
 abstract class GetDependencies extends Dependencies;

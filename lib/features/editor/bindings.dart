@@ -39,7 +39,7 @@ class EditorBindings({
   }
 
   @override
-  List<dynamic> get entries => [
+  List<Dependency> get entries => [
     Put(search, tag: tag),
     Put(manager, tag: tag),
   ];
