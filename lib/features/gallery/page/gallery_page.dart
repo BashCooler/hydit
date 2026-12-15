@@ -48,14 +48,14 @@ class const Gallery({
 
     if (file.removing) return;
 
-    final bindings = ViewerDependencies(
+    final dependencies = ViewerDependencies(
       files: store,
       index: index,
       grid: gallery.grid,
     );
 
     to(
-      () => Viewer(dependencies: bindings),
+      () => Viewer(dependencies: dependencies),
       transition: .fadeIn,
       curve: Curves.easeInCubic,
       onOpen: gallery.hide,

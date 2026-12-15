@@ -84,13 +84,13 @@ class PreviewGrid extends StatelessWidget {
 
   void openPreview(HydrusFile file) {
     //
-    final bindings = ViewerDependencies(
+    final dependencies = ViewerDependencies(
       files: FileStore([file.id]),
       index: 0,
     );
 
     to(
-      () => Viewer(dependencies: bindings),
+      () => Viewer(dependencies: dependencies),
       transition: .fadeIn,
       curve: Curves.easeInCubic,
       arguments: {
