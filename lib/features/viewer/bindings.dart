@@ -1,4 +1,3 @@
-import 'package:get/get.dart';
 import 'package:scrollview_observer/scrollview_observer.dart';
 
 import 'package:hydit/utils/utils.dart';
@@ -11,11 +10,11 @@ import 'getx/video.dart';
 import 'getx/page.dart';
 
 
-class ViewerBindings({
+class ViewerDependencies({
   required final FileStore files,
   required final int index,
   final GridObserverController? grid,
-}) extends Bindings {
+}) implements Dependencies {
   //
   final tag = 'Viewer'.unique();
 
@@ -34,11 +33,11 @@ class ViewerBindings({
   late final video = VideoGetxController(tag: tag);
 
   @override
-  void dependencies() {
-    Get.put(page, tag: tag);
-    Get.put(sheet, tag: tag);
-    Get.put(gesture, tag: tag);
-    Get.put(ui, tag: tag);
-    Get.lazyPut(() => video, tag: tag);
-  }
+  List<Dependency> get entries => [
+    Put(page, tag: tag),
+    Put(sheet, tag: tag),
+    Put(gesture, tag: tag),
+    Put(ui, tag: tag),
+    LazyPut(video, tag: tag),
+  ];
 }

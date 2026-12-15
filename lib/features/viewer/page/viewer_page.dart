@@ -17,14 +17,14 @@ import '../widget/widgets.dart';
 
 class const Viewer ({
   super.key,
-  required final ViewerBindings bindings,
+  required final ViewerDependencies dependencies,
 }) extends StatelessWidget {
   //
-  String get tag => bindings.tag;
+  String get tag => dependencies.tag;
 
-  SheetController get sheet => bindings.sheet;
+  SheetController get sheet => dependencies.sheet;
 
-  UiController get ui => bindings.ui;
+  UiController get ui => dependencies.ui;
 
   void closeOrBack() => sheet.progress.value > 0.5
       ? sheet.close()
@@ -32,27 +32,30 @@ class const Viewer ({
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, result) {
-        if (didPop) return;
-        closeOrBack();
-      },
-      child: Scaffold(
-        appBar: EmptyAppBar(
-          child: Obx(() => ViewerAppBar(visible: ui.visible.value)),
-        ),
-        backgroundColor: Colors.transparent,
-        extendBodyBehindAppBar: true,
-        extendBody: true,
-        body: TagSheet(
-          tag: tag,
-          child: GestureDetector(
-            onTap: ui.toggle,
-            child: Pages(tag: tag),
+    return DependencyScope(
+      dependencies: dependencies,
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) {
+          if (didPop) return;
+          closeOrBack();
+        },
+        child: Scaffold(
+          appBar: EmptyAppBar(
+            child: Obx(() => ViewerAppBar(visible: ui.visible.value)),
           ),
+          backgroundColor: Colors.transparent,
+          extendBodyBehindAppBar: true,
+          extendBody: true,
+          body: TagSheet(
+            tag: tag,
+            child: GestureDetector(
+              onTap: ui.toggle,
+              child: Pages(tag: tag),
+            ),
+          ),
+          bottomNavigationBar: ViewerBottomBar(tag: tag),
         ),
-        bottomNavigationBar: ViewerBottomBar(tag: tag),
       ),
     );
   }

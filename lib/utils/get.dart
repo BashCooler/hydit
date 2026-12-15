@@ -53,6 +53,12 @@ class Put<T>(final T dependency, {
 }
 
 
+class LazyPut<T>(super.dependency, {super.tag}) extends Put<T> {
+  @override
+  void put() => Get.lazyPut<T>(() => dependency, tag: tag);
+}
+
+
 abstract interface class Dependencies {
   abstract final List<Dependency> entries;
 }
