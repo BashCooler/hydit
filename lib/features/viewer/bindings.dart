@@ -38,6 +38,6 @@ class ViewerDependencies({
     Put(sheet, tag: tag),
     Put(gesture, tag: tag),
     Put(ui, tag: tag),
-    LazyPut(video, tag: tag),
+    LazyPut(() => video, tag: tag),
   ];
 }

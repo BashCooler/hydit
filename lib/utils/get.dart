@@ -41,7 +41,6 @@ abstract interface class Dependency {
 class Put<T>(final T dependency, {
   final String? tag,
 }) implements Dependency {
-  //
   @override
   void put() => Get.put<T>(dependency, tag: tag);
 
@@ -53,9 +52,17 @@ class Put<T>(final T dependency, {
 }
 
 
-class LazyPut<T>(super.dependency, {super.tag}) extends Put<T> {
+class LazyPut<T>(final T Function() dependency, {
+  final String? tag,
+}) implements Dependency {
   @override
-  void put() => Get.lazyPut<T>(() => dependency, tag: tag);
+  void put() => Get.lazyPut<T>(dependency, tag: tag);
+
+  /// Get manages delete automatically.
+  @override
+  void delete() {
+    // Get.delete<T>(tag: tag);
+  }
 }
 
 
