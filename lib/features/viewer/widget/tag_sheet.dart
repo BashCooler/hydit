@@ -40,13 +40,13 @@ class TagSheet extends HookWidget {
 
   void toEditor(String name) {
     //
-    final bindings = EditorBindings.paged(
+    final dependencies = EditorDependencies.paged(
       page: page,
       service: name,
     );
 
     to(
-      () => Editor(bindings: bindings),
+      () => Editor(dependencies: dependencies),
       onOpen: video.player.pause,
       onClose: video.reload,
     );

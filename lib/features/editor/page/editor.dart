@@ -14,17 +14,17 @@ import '../widget/widgets.dart';
 
 class const Editor({
   super.key,
-  required final EditorBindings bindings,
+  required final EditorDependencies dependencies,
 }) extends StatelessWidget {
   //
-  String get tag => bindings.tag;
+  String get tag => dependencies.tag;
 
-  TagManager get manager => bindings.manager;
+  TagManager get manager => dependencies.manager;
 
   @override
   Widget build(BuildContext context) {
     return DependencyScope(
-      dependencies: bindings,
+      dependencies: dependencies,
       child: SwipeablePage(
         child: PopScope(
           canPop: false,

@@ -8,9 +8,10 @@ import 'getx/batch.dart';
 import 'getx/single.dart';
 
 
-class EditorBindings({
+class EditorDependencies({
   required final TagManager manager,
 }) implements Dependencies {
+  //
   final tag = 'Editor'.unique();
 
   final search = TagSearchController();
@@ -20,14 +21,14 @@ class EditorBindings({
     String? service,
   }) {
     final manager = PagedTagManager(page: page, service: service);
-    return EditorBindings(manager: manager);
+    return .new(manager: manager);
   }
 
   factory batch({
     required List<HydrusFile> files,
   }) {
     final manager = BatchTagManager(files: files);
-    return EditorBindings(manager: manager);
+    return .new(manager: manager);
   }
 
   @override

@@ -139,13 +139,13 @@ class EditButton extends StatelessWidget {
       initial: store.ids.indexOf(selection.ids.first),
     );
 
-    final bindings = EditorBindings.paged(
+    final dependencies = EditorDependencies.paged(
       page: page,
       service: 'my tags',
     );
 
     to(
-      () => Editor(bindings: bindings),
+      () => Editor(dependencies: dependencies),
       onClose: selection.clear,
     );
   }
@@ -172,12 +172,12 @@ class EditButton extends StatelessWidget {
       return;
     }
 
-    final bindings = EditorBindings.batch(
+    final dependencies = EditorDependencies.batch(
       files: store.cache.withIds(ids),
     );
 
     to(
-      () => Editor(bindings: bindings),
+      () => Editor(dependencies: dependencies),
       onClose: selection.clear,
     );
   }
