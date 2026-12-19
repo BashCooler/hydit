@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 export 'action.dart';
 export 'get.dart';
+export 'lifecycle.dart';
 export 'theme.dart';
 
 export 'package:dart_scope_functions/dart_scope_functions.dart';
