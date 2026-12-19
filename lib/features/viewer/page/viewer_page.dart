@@ -28,7 +28,7 @@ class const Viewer ({
 
   void closeOrBack() => sheet.progress.value > 0.5
       ? sheet.close()
-      : Get.back();
+      : back();
 
   @override
   Widget build(BuildContext context) {
@@ -129,7 +129,7 @@ class DismissibleFile extends StatelessWidget {
             .scaffoldBackgroundColor,
         onDismissed: () {
           gesture.stop();
-          Get.back();
+          back();
         },
         direction: .vertical,
         interactionMode: .gesture,

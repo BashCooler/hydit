@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:niku/namespace.dart' as n;
 
-import 'package:hydit/utils/theme.dart';
+import 'package:hydit/utils/utils.dart';
 import 'package:hydit/services/services.dart';
 import 'package:hydit/widgets/common/dialog.dart';
 import 'package:hydit/widgets/common/swipeable.dart';
@@ -72,7 +72,7 @@ class Editor extends StatelessWidget {
 
   Future<void> onLeave(bool didPop, Object? result) async {
     if (!didPop && await confirmPendingChanges()) {
-      Get.back();
+      back();
     }
   }
 
@@ -89,7 +89,7 @@ class Editor extends StatelessWidget {
       discardButton: TextButton(
         onPressed: () {
           token.complete();
-          Get.back();
+          back();
         },
         child: const Text('Discard'),
       ),

@@ -29,3 +29,6 @@ Future<T?>? to<T>(dynamic page, {
     onClose?.call();
   }
 }
+
+
+final back = Get.back;

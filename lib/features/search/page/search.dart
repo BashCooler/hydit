@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import 'package:hydit/utils/theme.dart';
+import 'package:hydit/utils/utils.dart';
 import 'package:hydit/entities/tag.dart';
 import 'package:hydit/widgets/tag.dart';
 import 'package:hydit/widgets/common/swipeable.dart';
@@ -23,7 +23,7 @@ class const Search({
       query.add(entry);
     }
     query.search();
-    Get.back();
+    back();
   }
 
   @override

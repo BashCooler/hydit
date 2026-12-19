@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import 'package:hydit/api/models.dart';
+import 'package:hydit/utils/get.dart';
 import 'package:hydit/entities/tag.dart';
 import 'package:hydit/reactive/file.dart';
 
@@ -58,7 +59,7 @@ class BatchTagManager ({
           tag,
           onAdd: added.add,
           onDel: current.remove,
-          onAny: Get.back,
+          onAny: back,
         );
       case .added when initial.contains(tag):
         added.remove(tag);

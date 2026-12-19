@@ -50,7 +50,7 @@ class const LoadingDialog._({
 
   void onSuccess(void data) {
     token?.complete();
-    Get.back();
+    back();
   }
 
   @override
@@ -63,7 +63,7 @@ class const LoadingDialog._({
         if (didPop || loading.value) {
           return;
         }
-        Get.back();
+        back();
       },
       child: AlertDialog(
         icon: icon,
@@ -81,7 +81,7 @@ class const LoadingDialog._({
           ),
           ?discardButton,
           TextButton(
-            onPressed: Get.back,
+            onPressed: back,
             child: const Text('Cancel'),
           ),
         ],

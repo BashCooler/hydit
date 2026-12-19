@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:niku/namespace.dart' as n;
 import 'package:flutter_inner_drawer/inner_drawer.dart';
 
+import 'package:hydit/utils/utils.dart';
+
 
 class AppShell extends StatefulWidget {
   final Widget? sidebar;
@@ -74,7 +76,7 @@ class AppPopDialog extends StatelessWidget {
       title: 'Close application?'.n,
       actions: [
         n.Button('No'.n)
-          ..onPressed = Get.back,
+          ..onPressed = back,
         n.Button('Yes'.n)
           ..onPressed = SystemNavigator.pop,
       ],

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter_inner_drawer/inner_drawer.dart';
 
+import 'package:hydit/utils/utils.dart';
 import 'package:hydit/widgets/drawer.dart';
 import 'package:hydit/widgets/systems/gradient.dart';
 import 'package:hydit/features/search/widget/sorting.dart';
@@ -39,7 +40,7 @@ class GalleryShell extends StatelessWidget {
       ..clear()
       ..add('system:inbox')
       ..search();
-    Get.back();
+    back();
   }
 
   void toSettings() {
