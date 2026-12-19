@@ -35,7 +35,7 @@ class Editor extends StatelessWidget {
               return TextFieldTapRegion(
                 child: Column(
                   children: [
-                    EditorTagList(tag: tag, tags: manager.tags),
+                    EditorTagList(manager: manager),
 
                     if (manager.editable)
                       const Divider(height: 1),

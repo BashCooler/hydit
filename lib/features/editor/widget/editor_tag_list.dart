@@ -8,57 +8,69 @@ import 'package:hydit/entities/tag.dart';
 import '../getx/base.dart';
 
 
-class EditorTagList extends HookWidget {
-  final String tag;
-  final List<Tag> tags;
-
-  const EditorTagList({super.key, required this.tag, required this.tags});
-
-  TagManager get manager => Get.find(tag: tag);
-
+class const EditorTagList({
+  super.key,
+  required final TagManager manager,
+}) extends HookWidget {
+  //
   @override
   Widget build(BuildContext context) {
     final scroll = useScrollController();
 
     return Expanded(
-      child: GenericListView(
-        items: tags,
-        scrollController: scroll,
-        reverse: true,
-        itemBuilder: (context, tag) {
-          return Obx(() {
-            final state = manager.state(tag);
-
-            final ideal = manager.ideal(tag);
-
-            return TagTile(
-              tag: tag,
-              ideal: ideal,
-              background: state.background,
-              onTap: manager.toggle,
-              onLongPress: Tag.toClipboard,
-              contentPadding: const .fromLTRB(16, 0, 4, 0),
-              trailing: Row(
-                mainAxisSize: .min,
-                spacing: 8,
-                children: [
-                  if (manager.files.length > 1)
-                    TagCount(
-                      tag: tag,
-                      count: manager.count(tag),
-                    ),
-
-                  TagTilePopup(
-                    tag: tag,
-                    ancestors: manager.ancestors(tag),
-                    ideal: ideal,
-                  ),
-                ],
-              ),
-            );
-          });
-        },
+      child: Obx(
+        () => GenericListView(
+          items: manager.tags,
+          scrollController: scroll,
+          reverse: true,
+          itemBuilder: (context, tag) {
+            return EditorTagTile(tag: tag, manager: manager);
+          },
+        ),
       ),
     );
   }
 }
+
+
+class const EditorTagTile({
+  super.key,
+  required final Tag tag,
+  required final TagManager manager,
+}) extends StatelessWidget {
+  //
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      //
+      final ideal = manager.ideal(tag);
+
+      return TagTile(
+        tag: tag,
+        ideal: ideal,
+        background: manager.state(tag).background,
+        onTap: manager.toggle,
+        onLongPress: Tag.toClipboard,
+        contentPadding: const .fromLTRB(16, 0, 4, 0),
+        trailing: Row(
+          mainAxisSize: .min,
+          spacing: 8,
+          children: [
+            if (manager.files.length > 1)
+              TagCount(
+                tag: tag,
+                count: manager.count(tag),
+              ),
+
+            TagTilePopup(
+              tag: tag,
+              ancestors: manager.ancestors(tag),
+              ideal: ideal,
+            ),
+          ],
+        ),
+      );
+    });
+  }
+}
+
