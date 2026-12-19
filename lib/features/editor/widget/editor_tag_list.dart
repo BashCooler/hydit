@@ -2,10 +2,8 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import 'package:hydit/utils/utils.dart';
 import 'package:hydit/widgets/tag.dart';
 import 'package:hydit/entities/tag.dart';
-import 'package:hydit/services/relations.dart';
 
 import '../getx/base.dart';
 
@@ -16,19 +14,7 @@ class EditorTagList extends HookWidget {
 
   const EditorTagList({super.key, required this.tag, required this.tags});
 
-  Color? background(TagState state) => switch (state) {
-    .added => addition,
-    .removed => deletion,
-    .unchanged => null,
-  };
-
   TagManager get manager => Get.find(tag: tag);
-
-  TagRelationService get rel => Get.find();
-
-  Tag? idealTag(Tag tag) => rel.ideal(tag: tag, key: manager.key);
-
-  List<Tag> ancestors(Tag tag) => rel.ancestors(tag: tag, key: manager.key);
 
   @override
   Widget build(BuildContext context) {
@@ -43,16 +29,12 @@ class EditorTagList extends HookWidget {
           return Obx(() {
             final state = manager.state(tag);
 
-            final bg = background(state);
-
-            final ideal = idealTag(tag);
-
-            final anc = ancestors(tag);
+            final ideal = manager.ideal(tag);
 
             return TagTile(
               tag: tag,
               ideal: ideal,
-              background: bg,
+              background: state.background,
               onTap: manager.toggle,
               onLongPress: Tag.toClipboard,
               contentPadding: const .fromLTRB(16, 0, 4, 0),
@@ -68,7 +50,7 @@ class EditorTagList extends HookWidget {
 
                   TagTilePopup(
                     tag: tag,
-                    ancestors: anc,
+                    ancestors: manager.ancestors(tag),
                     ideal: ideal,
                   ),
                 ],

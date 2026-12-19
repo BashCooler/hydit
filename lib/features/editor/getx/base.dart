@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:get/get.dart';
 
 import 'package:hydit/api/models.dart';
@@ -10,7 +12,15 @@ import 'package:hydit/utils/tag_sort.dart';
 import 'package:hydit/utils/utils.dart';
 
 
-enum TagState { unchanged, added, removed }
+enum TagState {
+  unchanged(null),
+  added(addition),
+  removed(deletion);
+
+  final Color? background;
+
+  const new(this.background);
+}
 
 
 abstract class TagManager {
@@ -141,4 +151,14 @@ abstract class TagManager {
       .let(api.postAddTags)
       .run()
       .mapCatching((_) => cache.update(files.ids));
+}
+
+
+extension Relations on TagManager {
+  //
+  TagRelationService get rel => Get.find();
+
+  Tag? ideal(Tag tag) => rel.ideal(tag: tag, key: key);
+
+  List<Tag> ancestors(Tag tag) => rel.ancestors(tag: tag, key: key);
 }
