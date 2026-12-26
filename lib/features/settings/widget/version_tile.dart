@@ -30,7 +30,7 @@ class VersionTile extends HookWidget {
           ? 'Version ${release.version}'
           : 'You have the latest version',
       TextButton.icon(
-        onPressed: () => release.httpUrl?.let(launchUrlString),
+        onPressed: () => release.htmlUrl?.let(launchUrlString),
         label: const Text('Release'),
         icon: const FaIcon(FontAwesomeIcons.github),
       ),

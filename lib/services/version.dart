@@ -41,7 +41,7 @@ class const UpdateService._() {
 
 
 class const Release(final Version version, {
-  final String? httpUrl,
+  final String? htmlUrl,
   final bool isUpdate = false,
 }) {
   bool operator <(Release other) => version < other.version;
@@ -51,17 +51,17 @@ class const Release(final Version version, {
 
   factory fromMap(Map<String, dynamic> m) => Release.parse(
       m['tag_name'],
-      httpUrl: m['html_url'],
+      htmlUrl: m['html_url'],
   );
 
   factory parse(String tagName, {
-    String? httpUrl,
+    String? htmlUrl,
   }) {
     return Release(
       tagName.replaceFirst('v', '').let(Version.parse),
-      httpUrl: httpUrl,
+      htmlUrl: htmlUrl,
     );
   }
 
-  Release asUpdate() => Release(version, httpUrl: httpUrl, isUpdate: true);
+  Release asUpdate() => Release(version, htmlUrl: htmlUrl, isUpdate: true);
 }
