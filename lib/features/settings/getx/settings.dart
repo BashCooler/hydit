@@ -14,7 +14,7 @@ class SettingsController() extends GetxController {
   final enabled = signal(true);
 
   final https = signal(false);
-  final host  = signal('127.0.0.1:45869');
+  final host  = signal('');
   final key   = signal('');
 
   this {
@@ -29,6 +29,9 @@ class SettingsController() extends GetxController {
   void onClose() {
     urlController.dispose();
     keyController.dispose();
+    for (final signal in [enabled, https, host, key]) {
+      signal.dispose();
+    }
     super.onClose();
   }
 
