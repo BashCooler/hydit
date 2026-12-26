@@ -5,23 +5,13 @@ import 'package:hydit/utils/url.dart';
 import 'package:hydit/services/services.dart';
 
 
-enum Protocol {
-  http('http://'),
-  https('https://');
-
-  final String scheme;
-
-  const Protocol(this.scheme);
-}
-
-
 class SettingsController() extends GetxController {
-  Protocol protocol = Protocol.http;
-
+  //
   final urlController = TextEditingController();
 
   late final keyController = TextEditingController(text: key);
 
+  bool https = false;
   String host = '127.0.0.1:45869';
   String key = '';
 
@@ -40,7 +30,7 @@ class SettingsController() extends GetxController {
     super.onClose();
   }
 
-  String get url => '${protocol.scheme}$host';
+  String get url => '${https ? 'https' : 'http'}://$host';
 
   void load() {
     setUrl(box.get('url') ?? '');
@@ -80,10 +70,10 @@ class SettingsController() extends GetxController {
 
     switch (uri?.scheme) {
       case 'http':
-        protocol = .http;
+        https = false;
         urlController.text = host;
       case 'https':
-        protocol = .https;
+        https = true;
         urlController.text = host;
     }
   }

@@ -20,7 +20,7 @@ class Settings extends HookWidget {
 
     final settings = useMemoized(() => SettingsController());
 
-    final protocol = useState(settings.protocol);
+    final https = useState(settings.https);
 
     final saving = useState(false);
 
@@ -53,11 +53,11 @@ class Settings extends HookWidget {
 
             SwitchListTile(
               title: 'Use HTTPS'.n..bodyLarge,
-              value: settings.protocol == .https,
+              value: https.value,
               contentPadding: const .symmetric(horizontal: 24),
-              onChanged: saving.value ? null : (value) {
-                settings.protocol = protocol.value = value ? .https : .http;
-              },
+              onChanged: saving.value
+                  ? null
+                  : (value) => settings.https = https.value = value,
             ),
 
             ListTile(
