@@ -9,8 +9,6 @@ class SettingsController() extends GetxController {
   //
   final urlController = TextEditingController();
 
-  late final keyController = TextEditingController(text: key);
-
   bool https = false;
   String host = '127.0.0.1:45869';
   String key = '';
@@ -26,14 +24,29 @@ class SettingsController() extends GetxController {
   @override
   void onClose() {
     urlController.dispose();
-    keyController.dispose();
     super.onClose();
   }
 
   String get url => '${https ? 'https' : 'http'}://$host';
 
+  set url(String url) {
+    final uri = Uri.tryParse(url);
+
+    host = url
+        .replaceFirst(RegExp(r'^https?:/?/?'), '');
+
+    switch (uri?.scheme) {
+      case 'http':
+        https = false;
+        urlController.text = host;
+      case 'https':
+        https = true;
+        urlController.text = host;
+    }
+  }
+
   void load() {
-    setUrl(box.get('url') ?? '');
+    url = box.get('url') ?? '';
     key = box.get('key') ?? '';
   }
 
@@ -60,21 +73,5 @@ class SettingsController() extends GetxController {
         _ => 'Successfully saved key and url',
       },
     );
-  }
-
-  void setUrl(String url) {
-    final uri = Uri.tryParse(url);
-
-    host = url
-        .replaceFirst(RegExp(r'^https?:/?/?'), '');
-
-    switch (uri?.scheme) {
-      case 'http':
-        https = false;
-        urlController.text = host;
-      case 'https':
-        https = true;
-        urlController.text = host;
-    }
   }
 }
