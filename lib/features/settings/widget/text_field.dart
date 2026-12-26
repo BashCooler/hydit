@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:niku/namespace.dart' as n;
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 
-class const SettingsTextField ({
+class const SettingsTextField({
   super.key,
-  required final String label,
-  required final void Function(String) onChanged,
   final bool enabled = true,
   required final TextEditingController controller,
+  final Widget? prefixIcon,
+  required final String labelText,
+  final EdgeInsets padding = const .symmetric(horizontal: 24),
+  required final void Function(String) onChanged,
 }) extends HookWidget {
   //
   @override
@@ -30,52 +31,53 @@ class const SettingsTextField ({
       [node],
     );
 
+    final containerDecoration = BoxDecoration(
+      color: Theme
+          .of(context)
+          .colorScheme
+          .surfaceContainerHighest,
+      borderRadius: .circular(8),
+    );
+
+    final inputDecoration = InputDecoration(
+      prefixIcon: prefixIcon,
+      labelText: labelText,
+      border: .none,
+      enabledBorder: .none,
+      focusedBorder: .none,
+      contentPadding: const .symmetric(horizontal: 12, vertical: 8),
+      suffixIcon: focus.value
+          ? Actions(text: controller, onChanged: onChanged)
+          : const SizedBox.shrink(),
+    );
+
     return Padding(
-      padding: const .symmetric(horizontal: 24),
-      child: Column(
-        crossAxisAlignment: .start,
-        spacing: 4,
-        children: [
-          n.Text(label)..fontSize = 16.5,
-          TextField(
-            enabled: enabled,
-            onChanged: onChanged,
-            onTapOutside: (_) => node.unfocus(),
-            controller: controller,
-            focusNode: node,
-            textAlignVertical: .center,
-            decoration: InputDecoration(
-              contentPadding: const .symmetric(horizontal: 8),
-              border: OutlineInputBorder(
-                borderSide: .none,
-                borderRadius: .circular(8.0),
-              ),
-              floatingLabelBehavior: .always,
-              filled: true,
-              suffixIcon: !focus.value
-                  ? const SizedBox.shrink()
-                  : Actions(text: controller, onChanged: onChanged),
-            ),
-          )
-        ],
+      padding: padding,
+      child: Container(
+        decoration: containerDecoration,
+        child: TextField(
+          textAlignVertical: .center,
+          enabled: enabled,
+          onChanged: onChanged,
+          controller: controller,
+          focusNode: node,
+          onTapOutside: (_) => node.unfocus(),
+          decoration: inputDecoration,
+        ),
       ),
     );
   }
 }
 
 
-class Actions extends StatelessWidget {
-  final TextEditingController text;
-  final void Function(String) onChanged;
-
-  const Actions({
-    super.key,
-    required this.text,
-    required this.onChanged,
-  });
-
+class const Actions({
+  super.key,
+  required final TextEditingController text,
+  required final void Function(String) onChanged,
+}) extends StatelessWidget {
+  //
   void paste(TextEditingController controller) async {
-
+    //
     final text = await Clipboard
         .getData(Clipboard.kTextPlain)
         .then((data) => data?.text);

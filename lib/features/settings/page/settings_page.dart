@@ -36,7 +36,7 @@ class Settings extends HookWidget {
             const Divider(color: Colors.transparent),
 
             SettingsTextField(
-              label: 'Url',
+              labelText: 'Url',
               onChanged: settings.setUrl,
               enabled: !saving.value,
               controller: settings.urlController,
@@ -49,7 +49,7 @@ class Settings extends HookWidget {
             ),
 
             SettingsTextField(
-              label: 'API Key',
+              labelText: 'API Key',
               onChanged: (key) => settings.key = key,
               enabled: !saving.value,
               controller: settings.keyController,
