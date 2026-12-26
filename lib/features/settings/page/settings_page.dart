@@ -20,6 +20,8 @@ class Settings extends HookWidget {
 
     final settings = useMemoized(() => SettingsController());
 
+    final protocol = useState(settings.protocol);
+
     final saving = useState(false);
 
     return SwipeableScaffold(
@@ -42,17 +44,20 @@ class Settings extends HookWidget {
               controller: settings.urlController,
             ),
 
-            ProtocolSelector(
-              initial: settings.protocol,
-              onChange: (p) => settings.protocol = p,
-              enabled: saving.value.not(),
-            ),
-
             SettingsTextField(
               labelText: 'API Key',
               onChanged: (key) => settings.key = key,
               enabled: !saving.value,
               controller: settings.keyController,
+            ),
+
+            SwitchListTile(
+              title: 'Use HTTPS'.n..bodyLarge,
+              value: settings.protocol == .https,
+              contentPadding: const .symmetric(horizontal: 24),
+              onChanged: saving.value ? null : (value) {
+                settings.protocol = protocol.value = value ? .https : .http;
+              },
             ),
 
             ListTile(
@@ -72,42 +77,6 @@ class Settings extends HookWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-
-class const ProtocolSelector({
-  super.key,
-  required final Protocol initial,
-  required final void Function(Protocol p) onChange,
-  final bool enabled = true,
-}) extends HookWidget {
-  //
-  @override
-  Widget build(BuildContext context) {
-    //
-    final protocol = useState(initial);
-
-    return SegmentedButton<Protocol>(
-      segments: const [
-        ButtonSegment(
-          value: .http,
-          icon: Icon(Icons.http),
-          label: Text('HTTP'),
-        ),
-        ButtonSegment(
-          value: .https,
-          icon: Icon(Icons.security),
-          label: Text('HTTPS'),
-        ),
-      ],
-      selected: {
-        protocol.value,
-      },
-      onSelectionChanged: enabled
-          ? (selected) => protocol.value = selected.first.also(onChange)
-          : null,
     );
   }
 }
