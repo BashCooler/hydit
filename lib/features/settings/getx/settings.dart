@@ -1,21 +1,21 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:signals/signals_flutter.dart';
 
 import 'package:hydit/utils/url.dart';
+import 'package:hydit/utils/utils.dart';
 import 'package:hydit/services/services.dart';
 
 
-class SettingsController() extends GetxController {
+class SettingsController() extends GetxController with SignalsLifecycle {
   //
   final urlController = TextEditingController();
   late final keyController = TextEditingController(text: key.value);
 
-  final enabled = signal(true);
+  late final enabled = useSignal(true);
 
-  final https = signal(false);
-  final host  = signal('');
-  final key   = signal('');
+  late final https = useSignal(false);
+  late final host  = useSignal('');
+  late final key   = useSignal('');
 
   this {
     load();
@@ -29,9 +29,6 @@ class SettingsController() extends GetxController {
   void onClose() {
     urlController.dispose();
     keyController.dispose();
-    for (final signal in [enabled, https, host, key]) {
-      signal.dispose();
-    }
     super.onClose();
   }
 

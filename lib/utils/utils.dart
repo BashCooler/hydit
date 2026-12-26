@@ -4,6 +4,7 @@ export 'action.dart';
 export 'get.dart';
 export 'hooks.dart';
 export 'lifecycle.dart';
+export 'signals.dart';
 export 'theme.dart';
 
 export 'package:dart_scope_functions/dart_scope_functions.dart';
