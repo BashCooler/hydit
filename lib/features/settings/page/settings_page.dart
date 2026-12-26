@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:niku/namespace.dart' as n;
-import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:signals/signals_flutter.dart';
 
-import 'package:hydit/utils/utils.dart';
 import 'package:hydit/services/services.dart';
 import 'package:hydit/widgets/common/swipeable.dart';
 
@@ -11,18 +10,24 @@ import '../widget/text_field.dart';
 import '../widget/version_tile.dart';
 
 
-class const Settings({super.key}) extends HookWidget {
+class const Settings({super.key}) extends SignalStatefulWidget {
+  @override
+  State<Settings> createState() => _SettingsState();
+}
+
+class _SettingsState extends State<Settings> {
+  //
+  final settings = SettingsController();
+
+  @override
+  void dispose() {
+    settings.onClose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     //
-    final settings = useGetxController(() => SettingsController());
-
-    final keyController = useTextEditingController(text: settings.key);
-
-    final https = useState(settings.https);
-
-    final saving = useState(false);
-
     return SwipeableScaffold(
       appBar: AppBar(
         title: const Text('Settings'),
@@ -39,24 +44,24 @@ class const Settings({super.key}) extends HookWidget {
             SettingsTextField(
               labelText: 'Url',
               onChanged: (url) => settings.url = url,
-              enabled: !saving.value,
+              enabled: settings.enabled.value,
               controller: settings.urlController,
             ),
 
             SettingsTextField(
               labelText: 'API Key',
-              onChanged: (key) => settings.key = key,
-              enabled: !saving.value,
-              controller: keyController,
+              onChanged: (key) => settings.key.value = key,
+              enabled: settings.enabled.value,
+              controller: settings.keyController,
             ),
 
             SwitchListTile(
               title: 'Use HTTPS'.n..bodyLarge,
-              value: https.value,
+              value: settings.https.value,
               contentPadding: const .symmetric(horizontal: 24),
-              onChanged: saving.value
-                  ? null
-                  : (value) => settings.https = https.value = value,
+              onChanged: settings.enabled.value
+                  ? (value) => settings.https.value = value
+                  : null,
             ),
 
             ListTile(
@@ -65,8 +70,8 @@ class const Settings({super.key}) extends HookWidget {
                 padding: .all(8),
                 child: Icon(Icons.save, size: 32),
               ),
-              enabled: !saving.value,
-              onTap: () => settings.save().loading(saving).match(
+              enabled: settings.enabled.value,
+              onTap: () => settings.save().match(
                 ok: (msg) => Snack.success('Success', msg),
                 err: Snack.error,
               ),

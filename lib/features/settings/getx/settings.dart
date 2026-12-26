@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:signals/signals_flutter.dart';
 
 import 'package:hydit/utils/url.dart';
 import 'package:hydit/services/services.dart';
@@ -8,10 +9,13 @@ import 'package:hydit/services/services.dart';
 class SettingsController() extends GetxController {
   //
   final urlController = TextEditingController();
+  late final keyController = TextEditingController(text: key.value);
 
-  bool https = false;
-  String host = '127.0.0.1:45869';
-  String key = '';
+  final enabled = signal(true);
+
+  final https = signal(false);
+  final host  = signal('127.0.0.1:45869');
+  final key   = signal('');
 
   this {
     load();
@@ -24,46 +28,51 @@ class SettingsController() extends GetxController {
   @override
   void onClose() {
     urlController.dispose();
+    keyController.dispose();
     super.onClose();
   }
 
-  String get url => '${https ? 'https' : 'http'}://$host';
+  String get url => '${https.value ? 'https' : 'http'}://$host';
 
   set url(String url) {
-    final uri = Uri.tryParse(url);
-
-    host = url
+    //
+    host.value = url
         .replaceFirst(RegExp(r'^https?:/?/?'), '');
+
+    final uri = Uri.tryParse(url);
 
     switch (uri?.scheme) {
       case 'http':
-        https = false;
-        urlController.text = host;
+        https.value = false;
+        urlController.text = host.value;
       case 'https':
-        https = true;
-        urlController.text = host;
+        https.value = true;
+        urlController.text = host.value;
     }
   }
 
   void load() {
     url = box.get('url') ?? '';
-    key = box.get('key') ?? '';
+    key.value = box.get('key') ?? '';
   }
 
   Future<Result<String>> save() async {
     return runCatching(
-      () => validateUrl(url),
+      () {
+        enabled.value = false;
+        return validateUrl(url);
+      },
     ).mapCatching(
       (url) async {
-        final access = await Api(url: url, key: key)
+        final access = await Api(url: url, key: key.value)
             .getVerifyAccessKey();
 
-        box.put('url', url);
-        box.put('key', key);
+        box.put<String>('url', url);
+        box.put<String>('key', key.value);
 
-        await Native.savePreferences(url, key);
+        await Native.savePreferences(url, key.value);
 
-        api.update(url, key);
+        api.update(url, key.value);
 
         return access;
       },
@@ -72,6 +81,8 @@ class SettingsController() extends GetxController {
         {'human_description': final String msg} => msg,
         _ => 'Successfully saved key and url',
       },
+    ).tap(
+      (r) => enabled.value = true,
     );
   }
 }
