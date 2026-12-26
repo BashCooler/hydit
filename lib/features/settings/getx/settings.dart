@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:hydit/utils/url.dart';
 import 'package:hydit/utils/utils.dart';
 import 'package:hydit/services/services.dart';
+import 'package:signals_flutter/src/core/signal.dart';
 
 
 class SettingsController() extends GetxController with SignalsLifecycle {
@@ -14,11 +15,14 @@ class SettingsController() extends GetxController with SignalsLifecycle {
   late final enabled = useSignal(true);
 
   late final https = useSignal(false);
-  late final host  = useSignal('');
-  late final key   = useSignal('');
+  String _host = '';
+  late final FlutterSignal<String> key;
 
   this {
-    load();
+    url = box.get('url') ?? '';
+    key = useSignal(
+      box.get('key') ?? '',
+    );
   }
 
   Api get api => Get.find();
@@ -32,28 +36,22 @@ class SettingsController() extends GetxController with SignalsLifecycle {
     super.onClose();
   }
 
-  String get url => '${https.value ? 'https' : 'http'}://$host';
+  String get url => '${https.value ? 'https' : 'http'}://$_host';
 
   set url(String url) {
     //
-    host.value = url
-        .replaceFirst(RegExp(r'^https?:/?/?'), '');
+    _host = url.replaceFirst(RegExp(r'^https?:/?/?'), '');
 
     final uri = Uri.tryParse(url);
 
     switch (uri?.scheme) {
       case 'http':
         https.value = false;
-        urlController.text = host.value;
+        urlController.text = _host;
       case 'https':
         https.value = true;
-        urlController.text = host.value;
+        urlController.text = _host;
     }
-  }
-
-  void load() {
-    url = box.get('url') ?? '';
-    key.value = box.get('key') ?? '';
   }
 
   Future<Result<String>> save() async {
