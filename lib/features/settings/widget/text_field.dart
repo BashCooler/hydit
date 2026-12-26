@@ -4,23 +4,17 @@ import 'package:niku/namespace.dart' as n;
 import 'package:flutter_hooks/flutter_hooks.dart';
 
 
-class SettingsTextField extends HookWidget {
-  final String label;
-  final void Function(String) onChanged;
-  final bool enabled;
-  final TextEditingController controller;
-
-  const SettingsTextField({
-    super.key,
-    required this.label,
-    required this.onChanged,
-    required this.enabled,
-    required this.controller,
-  });
-
+class const SettingsTextField ({
+  super.key,
+  required final String label,
+  required final void Function(String) onChanged,
+  final bool enabled = true,
+  required final TextEditingController controller,
+}) extends HookWidget {
+  //
   @override
   Widget build(BuildContext context) {
-
+    //
     final focus = useState(false);
 
     final node = useFocusNode();
