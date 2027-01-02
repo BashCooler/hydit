@@ -71,6 +71,7 @@ class const App({super.key}) extends StatelessWidget {
 
     return GetMaterialApp(
       title: 'Hydit',
+      navigatorKey: AppRouter.navigatorKey,
       debugShowCheckedModeBanner: false,
       theme: darkTheme(),
       initialRoute: '/',
