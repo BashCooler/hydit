@@ -45,7 +45,7 @@ class TagSheet extends HookWidget {
       service: name,
     );
 
-    to(
+    AppRouter.to(
       () => Editor(bindings: bindings),
       binding: bindings,
       onOpen: video.player.pause,

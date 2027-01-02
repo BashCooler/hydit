@@ -53,7 +53,7 @@ class const Gallery({
       grid: gallery.grid,
     );
 
-    to(
+    AppRouter.to(
       () => Viewer(bindings: bindings),
       transition: .fadeIn,
       curve: Curves.easeInCubic,

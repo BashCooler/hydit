@@ -69,7 +69,7 @@ class Editor extends StatelessWidget {
 
   Future<void> onLeave(bool didPop, Object? result) async {
     if (!didPop && await confirmPendingChanges()) {
-      back();
+      AppRouter.back();
     }
   }
 
@@ -86,7 +86,7 @@ class Editor extends StatelessWidget {
       discardButton: TextButton(
         onPressed: () {
           token.complete();
-          back();
+          AppRouter.back();
         },
         child: const Text('Discard'),
       ),

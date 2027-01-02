@@ -77,12 +77,12 @@ class SelectionController({
           .tapFailure((_) => token.cancel());
 
       if (token.cancelled) {
-        back();
+        AppRouter.back();
         return download;
       }
     }
 
-    back();
+    AppRouter.back();
 
     return Success(null);
   }
@@ -99,7 +99,7 @@ class SelectionController({
       onApply: () =>
           api.editFiles(ids, action: .delete).runMatch(
             ok: (v) {
-              back();
+              AppRouter.back();
               store.cache.remove(ids);
               clear();
             },
@@ -135,7 +135,7 @@ class SelectionController({
               for (final file in loaded) {
                 file.inbox.value = archive.not();
               }
-              back();
+              AppRouter.back();
             },
             err: Snack.error,
           ),

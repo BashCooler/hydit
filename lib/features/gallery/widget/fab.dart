@@ -35,7 +35,7 @@ class const GalleryFAB({
         showFirst: loader.ok,
         first: a.FAB(
           icon: const Icon(Icons.search),
-          onTap: () => to(
+          onTap: () => AppRouter.to(
             () => Search(query: session.query),
             curve: Curves.easeInOutCubic,
             opaque: false,

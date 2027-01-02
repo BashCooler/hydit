@@ -35,7 +35,7 @@ class PreviewGrid extends StatelessWidget {
   void previewGallery() {
     final bindings = GalleryBindings(ids: manager.files.ids);
 
-    to(
+    AppRouter.to(
       () => Gallery(
         bindings: bindings,
         editor: false,
@@ -89,7 +89,7 @@ class PreviewGrid extends StatelessWidget {
       index: 0,
     );
 
-    to(
+    AppRouter.to(
       () => Viewer(bindings: bindings),
       transition: .fadeIn,
       curve: Curves.easeInCubic,

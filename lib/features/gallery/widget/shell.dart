@@ -40,7 +40,7 @@ class GalleryShell extends StatelessWidget {
       ..clear()
       ..add('system:inbox')
       ..search();
-    back();
+    AppRouter.back();
   }
 
   void toSettings() {
