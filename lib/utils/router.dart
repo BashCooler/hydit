@@ -103,4 +103,7 @@ abstract final class AppRouter {
   static void pop<T>([T? result]) {
     if (canPop) _navigator.pop<T>(result);
   }
+  
+  static void popUntil(bool Function(Route<dynamic>) predicate) =>
+      _navigator.popUntil(predicate);
 }

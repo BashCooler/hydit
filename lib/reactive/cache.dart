@@ -57,7 +57,9 @@ class FileCache {
     }
 
     if (getOffAll) {
-      Get.until((route) => route.isFirst);
+      AppRouter.popUntil(
+        (route) => route.isFirst,
+      );
       await sleep(transition);
     }
 
