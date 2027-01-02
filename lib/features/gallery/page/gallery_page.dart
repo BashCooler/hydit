@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 
 import 'package:hydit/utils/utils.dart';
 import 'package:hydit/reactive/file_store.dart';
-import 'package:hydit/widgets/common/swipeable.dart';
 import 'package:hydit/features/viewer/bindings.dart';
 import 'package:hydit/features/viewer/page/viewer_page.dart';
 
@@ -70,33 +69,29 @@ class const Gallery({
 
   @override
   Widget build(BuildContext context) {
-    return Wrapper(
-      condition: swipeGesture,
-      builder: (child) => SwipeablePage(child: child),
-      child: Scaffold(
-        extendBody: true,
-        extendBodyBehindAppBar: true,
-        resizeToAvoidBottomInset: false,
-        appBar: GalleryAppBar(
-          tag: tag,
-          info: appBarInfo,
-          trailing: trailing,
-          menuButton: menuButton,
-          onTap: gallery.animateUp,
-        ),
-        body: GalleryGridView(
-          tag: tag,
-          allowRefresh: (_) => selection.off,
-          onRefresh: onRefresh,
-          onTap: onTileTap,
-          onLongPress: editor ? selection.select : null,
-          onBuild: onTileBuild,
-        ),
-        floatingActionButton: fab,
-        bottomNavigationBar: SelectionBottomBar(
-          tag: tag,
-          editButton: editButton,
-        ),
+    return Scaffold(
+      extendBody: true,
+      extendBodyBehindAppBar: true,
+      resizeToAvoidBottomInset: false,
+      appBar: GalleryAppBar(
+        tag: tag,
+        info: appBarInfo,
+        trailing: trailing,
+        menuButton: menuButton,
+        onTap: gallery.animateUp,
+      ),
+      body: GalleryGridView(
+        tag: tag,
+        allowRefresh: (_) => selection.off,
+        onRefresh: onRefresh,
+        onTap: onTileTap,
+        onLongPress: editor ? selection.select : null,
+        onBuild: onTileBuild,
+      ),
+      floatingActionButton: fab,
+      bottomNavigationBar: SelectionBottomBar(
+        tag: tag,
+        editButton: editButton,
       ),
     );
   }

@@ -3,7 +3,6 @@ import 'package:niku/namespace.dart' as n;
 import 'package:signals/signals_flutter.dart';
 
 import 'package:hydit/services/services.dart';
-import 'package:hydit/widgets/common/swipeable.dart';
 
 import '../getx/settings.dart';
 import '../widget/divider.dart';
@@ -29,7 +28,7 @@ class _SettingsState extends State<Settings> {
   @override
   Widget build(BuildContext context) {
     //
-    return SwipeableScaffold(
+    return Scaffold(
       appBar: AppBar(
         title: const Text('Settings'),
         elevation: 2,

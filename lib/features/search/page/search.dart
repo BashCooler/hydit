@@ -5,7 +5,6 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hydit/utils/utils.dart';
 import 'package:hydit/entities/tag.dart';
 import 'package:hydit/widgets/tag.dart';
-import 'package:hydit/widgets/common/swipeable.dart';
 
 import '../getx/query.dart';
 import '../getx/tag_search.dart';
@@ -32,7 +31,7 @@ class const Search({
     final scrollUp = useScrollController();
     final scrollDown = useScrollController();
 
-    return SwipeableScaffold(
+    return Scaffold(
       appBar: AppBar(
         elevation: 2,
         scrolledUnderElevation: 0,

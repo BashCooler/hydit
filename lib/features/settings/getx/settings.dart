@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:hydit/utils/url.dart';
 import 'package:hydit/utils/utils.dart';
 import 'package:hydit/services/services.dart';
-import 'package:signals_flutter/src/core/signal.dart';
+import 'package:signals/signals_flutter.dart';
 
 
 class SettingsController() extends GetxController with SignalsLifecycle {

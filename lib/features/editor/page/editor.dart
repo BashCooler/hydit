@@ -5,7 +5,6 @@ import 'package:niku/namespace.dart' as n;
 import 'package:hydit/utils/utils.dart';
 import 'package:hydit/services/services.dart';
 import 'package:hydit/widgets/common/dialog.dart';
-import 'package:hydit/widgets/common/swipeable.dart';
 import 'package:hydit/features/editor/bindings.dart';
 
 import '../getx/base.dart';
@@ -23,45 +22,43 @@ class Editor extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SwipeablePage(
-      child: PopScope(
-        canPop: false,
-        onPopInvokedWithResult: onLeave,
-        child: Scaffold(
-          appBar: EditorAppBar(tag: tag),
-          body: SafeArea(
-            child: Obx(() {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: onLeave,
+      child: Scaffold(
+        appBar: EditorAppBar(tag: tag),
+        body: SafeArea(
+          child: Obx(() {
 
-              return TextFieldTapRegion(
-                child: Column(
-                  children: [
-                    EditorTagList(manager: manager),
+            return TextFieldTapRegion(
+              child: Column(
+                children: [
+                  EditorTagList(manager: manager),
 
-                    if (manager.editable)
-                      const Divider(height: 1),
-
-                    if (manager.editable)
-                      SizedBox(
-                        height: Sizes.smallList,
-                        child: EditorSuggests(tag: tag),
-                      ),
-
+                  if (manager.editable)
                     const Divider(height: 1),
 
-                    EditorTagSearchBar(tag: tag),
-                  ],
-                ),
-              );
-            }),
-          ),
-          floatingActionButtonLocation: .endFloat,
-          bottomNavigationBar: SafeArea(
-            maintainBottomViewPadding: true,
-            child: EditorBottomBar(
-              tag: tag,
-              callback: confirmPendingChanges,
-              child: ServiceDropdown(tag: tag),
-            ),
+                  if (manager.editable)
+                    SizedBox(
+                      height: Sizes.smallList,
+                      child: EditorSuggests(tag: tag),
+                    ),
+
+                  const Divider(height: 1),
+
+                  EditorTagSearchBar(tag: tag),
+                ],
+              ),
+            );
+          }),
+        ),
+        floatingActionButtonLocation: .endFloat,
+        bottomNavigationBar: SafeArea(
+          maintainBottomViewPadding: true,
+          child: EditorBottomBar(
+            tag: tag,
+            callback: confirmPendingChanges,
+            child: ServiceDropdown(tag: tag),
           ),
         ),
       ),

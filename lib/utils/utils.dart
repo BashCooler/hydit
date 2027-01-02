@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 export 'action.dart';
 export 'get.dart';
 export 'hooks.dart';
@@ -13,7 +11,7 @@ export 'package:dartx/dartx.dart' show IterableChunked;
 
 extension ToDuration on num {
   Duration get ms => Duration(milliseconds: round());
-  Duration get s =>  Duration(seconds: round());
+  Duration get s  => Duration(seconds: round());
 }
 
 
@@ -24,25 +22,6 @@ extension Unique on String {
   String unique() {
     return '$this-${DateTime.now().microsecondsSinceEpoch}';
   }
-}
-
-
-class Wrapper extends StatelessWidget {
-  final bool condition;
-  final Widget Function(Widget child) builder;
-  final Widget child;
-
-  const Wrapper({
-    super.key,
-    required this.condition,
-    required this.builder,
-    required this.child,
-  });
-
-  @override
-  Widget build(BuildContext context) => condition
-      ? builder(child)
-      : child;
 }
 
 
