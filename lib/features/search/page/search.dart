@@ -22,7 +22,7 @@ class const Search({
       query.add(entry);
     }
     query.search();
-    AppRouter.back();
+    AppRouter.pop();
   }
 
   @override

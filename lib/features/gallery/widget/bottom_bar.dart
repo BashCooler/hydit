@@ -87,7 +87,7 @@ class SelectionBottomBar extends StatelessWidget {
                             tooltip: 'Download 1 file per second',
                             icon: Icon(Symbols.chronic),
                             onPressed: () {
-                              AppRouter.back();
+                              AppRouter.pop();
                               download(delay: 1);
                             },
                           ),
@@ -167,7 +167,7 @@ class EditButton extends StatelessWidget {
         .ensureLoaded(ids, token: token)
         .tapFailure(Snack.error);
 
-    AppRouter.back();
+    AppRouter.pop();
 
     if (result is Failure || token.cancelled) {
       return;

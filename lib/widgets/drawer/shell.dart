@@ -76,7 +76,7 @@ class AppPopDialog extends StatelessWidget {
       title: 'Close application?'.n,
       actions: [
         n.Button('No'.n)
-          ..onPressed = AppRouter.back,
+          ..onPressed = AppRouter.pop,
         n.Button('Yes'.n)
           ..onPressed = SystemNavigator.pop,
       ],

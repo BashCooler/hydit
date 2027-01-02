@@ -100,7 +100,7 @@ abstract final class AppRouter {
 
   static bool get canPop => _navigator.canPop();
 
-  static void back<T>([T? result]) {
+  static void pop<T>([T? result]) {
     if (canPop) _navigator.pop<T>(result);
   }
 }

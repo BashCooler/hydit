@@ -59,7 +59,7 @@ class BatchTagManager ({
           tag,
           onAdd: added.add,
           onDel: current.remove,
-          onAny: AppRouter.back,
+          onAny: AppRouter.pop,
         );
       case .added when initial.contains(tag):
         added.remove(tag);
