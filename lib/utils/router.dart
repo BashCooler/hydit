@@ -28,6 +28,8 @@ abstract final class AppRouter {
     Curve curve = Curves.easeInOutCubic,
     Duration transitionDuration = const Duration(milliseconds: 300),
     Duration? reverseTransitionDuration,
+    void Function()? onPush,
+    void Function()? onPop,
   }) {
     reverseTransitionDuration ??= transitionDuration;
 
@@ -63,7 +65,13 @@ abstract final class AppRouter {
       },
     );
 
-    return _navigator.push<T>(route);
+    onPush?.call();
+
+    try {
+      return _navigator.push<T>(route);
+    } finally {
+      onPop?.call();
+    }
   }
 
   static Future<T?>? to<T>(dynamic page, {
