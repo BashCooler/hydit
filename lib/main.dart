@@ -14,7 +14,6 @@ import 'package:hydit/services/services.dart';
 
 import 'package:hydit/features/gallery/bindings.dart';
 import 'package:hydit/features/gallery/widget/shell.dart';
-import 'package:hydit/features/settings/page/settings_page.dart';
 
 
 void main() async {

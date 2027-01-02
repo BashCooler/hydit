@@ -39,7 +39,6 @@ class PreviewGrid extends StatelessWidget {
       () => Gallery(
         bindings: bindings,
         editor: false,
-        swipeGesture: true,
       ),
       binding: bindings,
     );

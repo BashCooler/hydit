@@ -64,7 +64,6 @@ class GalleryShell extends StatelessWidget {
       child: Gallery(
         bindings: bindings,
         editor: true,
-        swipeGesture: false,
         loading: session.loading,
         appBarInfo: QueryInfo(query: session.query),
         fab: GalleryFAB(session: session),

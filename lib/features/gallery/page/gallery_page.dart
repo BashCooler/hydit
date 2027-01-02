@@ -16,7 +16,6 @@ class const Gallery({
   super.key,
   required final GalleryBindings bindings,
   final RxBool? loading,
-  final bool swipeGesture = true,
   required final bool editor,
   final Widget? appBarInfo,
   final Widget? fab,
