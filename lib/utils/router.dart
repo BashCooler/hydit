@@ -1,5 +1,12 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:full_swipe_back_gesture/full_swipe_back_gesture.dart';
+
+
+enum AppTransition {
+  rightToLeft,
+  fadeIn,
+}
 
 
 abstract final class AppRouter {
@@ -14,6 +21,49 @@ abstract final class AppRouter {
     }
 
     return navigator;
+  }
+
+  static Future<T?> push<T>(Widget Function() builder, {
+    AppTransition transition = .rightToLeft,
+    Curve curve = Curves.easeInOutCubic,
+    Duration transitionDuration = const Duration(milliseconds: 300),
+    Duration? reverseTransitionDuration,
+  }) {
+    reverseTransitionDuration ??= transitionDuration;
+
+    Route<T>? route = transition != .rightToLeft
+        ? null
+        : BackSwipePageRoute(
+            builder: (_) => builder(),
+            transitionDuration: transitionDuration,
+            reverseTransitionDuration: reverseTransitionDuration,
+            pushCurve: curve,
+            popCurve: curve,
+          );
+
+    route ??= PageRouteBuilder<T>(
+      pageBuilder: (_, _, _) => builder(),
+      transitionDuration: transitionDuration,
+      reverseTransitionDuration: reverseTransitionDuration,
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        //
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: curve,
+          reverseCurve: curve,
+        );
+
+        return switch (transition) {
+          .fadeIn => FadeTransition(
+            opacity: curved,
+            child: child,
+          ),
+          _ => throw UnimplementedError(),
+        };
+      },
+    );
+
+    return _navigator.push<T>(route);
   }
 
   static Future<T?>? to<T>(dynamic page, {

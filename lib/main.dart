@@ -88,12 +88,6 @@ class const App({super.key}) extends StatelessWidget {
             drawerKey: drawerKey,
           ),
         ),
-        GetPage(
-          name: '/settings',
-          page: () => Settings(),
-          curve: Curves.easeInOutCubic,
-          opaque: false,
-        ),
       ],
     );
   }
