@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
 import 'package:hydit/api/models.dart';
-import 'package:hydit/utils/get.dart';
+import 'package:hydit/utils/router.dart';
 import 'package:hydit/entities/tag.dart';
 import 'package:hydit/reactive/file.dart';
 

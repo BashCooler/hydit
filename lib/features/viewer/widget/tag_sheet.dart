@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:snapping_sheet_2/snapping_sheet.dart';
 
-import 'package:hydit/utils/get.dart';
+import 'package:hydit/utils/router.dart';
 import 'package:hydit/widgets/tag.dart';
 import 'package:hydit/entities/tag.dart';
 import 'package:hydit/features/editor/bindings.dart';

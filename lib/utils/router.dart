@@ -2,10 +2,6 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 
-S? maybeFind<S>({String? tag}) =>
-    Get.isRegistered<S>(tag: tag) ? Get.find<S>(tag: tag) : null;
-
-
 Future<T?>? to<T>(dynamic page, {
   bool opaque = false,
   Transition? transition,
