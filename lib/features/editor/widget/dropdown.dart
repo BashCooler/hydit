@@ -16,7 +16,7 @@ class ServiceDropdown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownMenu<String>(
-      width: Get.width,
+      width: MediaQuery.sizeOf(context).width,
       initialSelection: manager.service,
       expandedInsets: const .symmetric(horizontal: 7.5),
       enableSearch: false,

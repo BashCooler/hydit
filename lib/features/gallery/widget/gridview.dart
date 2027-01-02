@@ -57,6 +57,8 @@ class GalleryGridView extends StatelessWidget {
         },
         onRefresh: onRefresh ?? () async {},
         child: Obx(() {
+          //
+          final mq = MediaQuery.of(context);
 
           return Scrollbar(
             controller: gallery.scroll,
@@ -64,9 +66,9 @@ class GalleryGridView extends StatelessWidget {
             child: GridView.builder(
               padding: .fromLTRB(
                 8,
-                Get.mediaQuery.viewPadding.top + kToolbarHeight,
+                mq.viewPadding.top + kToolbarHeight,
                 8,
-                Get.mediaQuery.viewPadding.bottom,
+                mq.viewPadding.bottom,
               ),
               physics: physics,
               controller: gallery.scroll,
