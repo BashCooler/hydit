@@ -32,7 +32,7 @@ class const LoadingDialog._({
     required Future<Result<void>> Function() onApply,
     CompletionToken? token,
   }) {
-    return Get.dialog(
+    return AppRouter.dialog(
       barrierDismissible: false,
       transitionDuration: 150.ms,
       LoadingDialog._(
@@ -104,7 +104,7 @@ class const ProgressDialog ._({
     required int full,
     required int Function() progress,
   }) {
-    return Get.dialog(
+    return AppRouter.dialog(
       transitionDuration: 150.ms,
       barrierDismissible: false,
       ProgressDialog._(

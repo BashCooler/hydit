@@ -37,7 +37,7 @@ class _AppShellState extends State<AppShell> {
     }
 
     if (widget.dialog?.call() ?? true) {
-      Get.dialog(
+      AppRouter.dialog(
         AppPopDialog(),
         transitionDuration: const Duration(milliseconds: 150),
       );

@@ -106,4 +106,16 @@ abstract final class AppRouter {
   
   static void popUntil(bool Function(Route<dynamic>) predicate) =>
       _navigator.popUntil(predicate);
+
+  static Future<T?> dialog<T>(Widget widget, {
+    Duration transitionDuration = const Duration(microseconds: 150),
+    bool barrierDismissible = true,
+  }) {
+    return Get.dialog(
+      widget,
+      transitionDuration: transitionDuration,
+      barrierDismissible: barrierDismissible,
+      navigatorKey: navigatorKey,
+    );
+  }
 }

@@ -1,4 +1,3 @@
-import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:hydit/utils/utils.dart';
 import 'package:hydit/entities/tag.dart';
@@ -10,7 +9,7 @@ Future<void> showToggleDialog(Tag tag, {
   required void Function(Tag tag) onDel,
   void Function()? onAny,
 }) {
-  return Get.dialog(
+  return AppRouter.dialog(
     transitionDuration: 150.ms,
     AlertDialog(
       icon: const Icon(Symbols.arrow_split),
